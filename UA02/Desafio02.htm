@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UA02 — Interface Acessível para Deficientes Visuais | IHC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #2d1b5e;
+      color: #fff;
+      padding: 2rem 2.5rem;
+      border-bottom: 3px solid #8b5cf6;
+    }
+
+    header .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 6px;
+    }
+
+    header h1 { font-size: 22px; font-weight: 600; line-height: 1.3; }
+
+    header p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #c4b5fd;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    main {
+      flex: 1;
+      padding: 2.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 1.25rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .context-block {
+      background: #fff;
+      border-left: 4px solid #8b5cf6;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #333;
+    }
+
+    /* ── Pergunta A ── */
+    .question-label {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .answer-block {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0ddd8;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .answer-block h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2d1b5e;
+      margin-bottom: 0.75rem;
+    }
+
+    .answer-block p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+
+    .answer-block p:last-child { margin-bottom: 0; }
+
+    /* ── Mockup VUI ── */
+    .mockup-wrapper {
+      background: #f5f4f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 1.25rem 0;
+      border: 1px solid #e0ddd8;
+    }
+
+    .mockup-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      margin-bottom: 14px;
+    }
+
+    /* tela do app de voz */
+    .vui-screen {
+      background: #1e1b2e;
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 340px;
+      margin: 0 auto;
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+
+    .vui-screen .app-bar {
+      font-size: 11px;
+      color: #a78bfa;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .vui-wave {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 48px;
+      margin-bottom: 20px;
+    }
+
+    .vui-wave span {
+      display: block;
+      width: 6px;
+      border-radius: 3px;
+      background: #8b5cf6;
+    }
+
+    .vui-wave span:nth-child(1) { height: 18px; opacity: 0.5; }
+    .vui-wave span:nth-child(2) { height: 32px; opacity: 0.7; }
+    .vui-wave span:nth-child(3) { height: 48px; opacity: 1; }
+    .vui-wave span:nth-child(4) { height: 38px; opacity: 0.8; }
+    .vui-wave span:nth-child(5) { height: 24px; opacity: 0.6; }
+    .vui-wave span:nth-child(6) { height: 14px; opacity: 0.4; }
+    .vui-wave span:nth-child(7) { height: 28px; opacity: 0.65; }
+
+    .vui-status {
+      font-size: 13px;
+      color: #c4b5fd;
+      margin-bottom: 8px;
+    }
+
+    .vui-command {
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 20px;
+      min-height: 24px;
+    }
+
+    .vui-response {
+      background: #2d1b5e;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #e9d5ff;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .vui-response .resp-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a78bfa;
+      margin-bottom: 4px;
+    }
+
+    .vui-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .vui-btn {
+      background: #3b2a7a;
+      border: 1px solid #5b3fc4;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: #c4b5fd;
+    }
+
+    .vui-btn.primary {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ── Mockup equipamentos ── */
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 1.25rem;
+    }
+
+    .eq-card {
+      background: #fff;
+      border: 1px solid #e0ddd8;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .eq-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .eq-card h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2d1b5e;
+    }
+
+    .eq-card p {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .eq-tag {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    /* ── WCAG callout ── */
+    .wcag-box {
+      background: #ede9fe;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 1rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .wcag-box .wcag-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+    .wcag-box p {
+      font-size: 13px;
+      color: #4c1d95;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .wcag-box strong { color: #2d1b5e; }
+
+    /* ── footer ── */
+    footer {
+      background: #2d1b5e;
+      color: #a78bfa;
+      padding: 1.5rem 2.5rem;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    footer a { color: #c4b5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .note { font-size: 11px; color: #7c5cbf; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">IHC — Interação Humano-Computador &nbsp;·&nbsp; Unidade de Aprendizagem 2</p>
+  <h1>Desafio — Interface acessível para deficientes visuais</h1>
+  <p>
+    Proposta de tipo de interface e equipamentos adequados para um sistema gerenciador de cursos internos,
+    cujos usuários são funcionários da área de treinamento com deficiência visual.
+  </p>
+</header>
+
+<main>
+
+  <div class="context-block">
+    <strong>Contexto do desafio:</strong> Uma empresa cliente precisa de um artefato para gerenciar cursos internos.
+    Os usuários — funcionários do setor de treinamento — são deficientes visuais. A limitação não deve impedi-los
+    de utilizar a interface e realizar seu trabalho normalmente. O desafio pede qual tipo de interface e equipamento
+    são mais indicados para esse cenário.
+  </div>
+
+  <!-- PERGUNTA A -->
+  <p class="section-title">Resposta — Pergunta A</p>
+
+  <div class="answer-block">
+    <span class="question-label">a) Tipo de interface sugerido e justificativa</span>
+    <h2>Interface de Voz (VUI — Voice User Interface) com suporte a leitor de tela</h2>
+    <p>
+      Para usuários com deficiência visual, a <strong>Interface de Voz</strong> é a escolha mais adequada.
+      Nela, toda a interação acontece pelo canal auditivo: o sistema lê os conteúdos em voz alta e o usuário
+      responde com comandos de voz ou navega pelo teclado, sem depender de elementos visuais como ícones,
+      cores ou posicionamento na tela.
+    </p>
+    <p>
+      Essa abordagem está diretamente alinhada ao princípio <strong>Perceptível</strong> do WCAG (W3C):
+      a informação não pode ser invisível a todos os sentidos do usuário. Uma interface puramente visual
+      excluiria completamente esse público, enquanto a VUI garante acesso pleno ao conteúdo.
+    </p>
+    <p>
+      Complementarmente, a interface web deve ser desenvolvida seguindo as diretrizes WCAG 2.1,
+      com estrutura semântica em HTML (uso correto de headings, labels e landmarks) para garantir
+      compatibilidade total com leitores de tela como NVDA e JAWS.
+    </p>
+
+    <div class="mockup-wrapper">
+      <p class="mockup-label">Mockup — tela do sistema com interface de voz ativa</p>
+      <div class="vui-screen">
+        <p class="app-bar">Sistema de Cursos Internos</p>
+        <div class="vui-wave">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <p class="vui-status">Ouvindo comando...</p>
+        <p class="vui-command">"Abrir curso de integração"</p>
+        <div class="vui-response">
+          <p class="resp-label">Sistema responde</p>
+          Curso de Integração encontrado. Duração: 2 horas. Deseja iniciar agora ou agendar para depois?
+        </div>
+        <div class="vui-nav">
+          <span class="vui-btn">Agendar</span>
+          <span class="vui-btn primary">Iniciar agora</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wcag-box">
+      <span class="wcag-icon">♿</span>
+      <p>
+        <strong>Princípio WCAG — Perceptível:</strong> A informação e os componentes da interface devem ser
+        apresentados de forma que os usuários possam percebê-los. Para deficientes visuais, isso significa
+        garantir que todo conteúdo tenha equivalente em texto e seja compatível com tecnologias assistivas.
+      </p>
+    </div>
+  </div>
+
+  <!-- PERGUNTA B -->
+  <p class="section-title">Resposta — Pergunta B</p>
+
+  <div class="answer-block">
+    <span class="question-label">b) Equipamentos necessários</span>
+    <h2>Computador desktop ou notebook com tecnologias assistivas</h2>
+    <p>
+      O ambiente de trabalho corporativo exige estabilidade, teclado físico e compatibilidade com
+      softwares especializados. Os equipamentos abaixo formam o conjunto ideal para esse cenário:
+    </p>
+
+    <div class="equipment-grid">
+
+      <div class="eq-card">
+        <span class="eq-icon">🖥️</span>
+        <span class="eq-tag">Hardware principal</span>
+        <h3>Computador desktop ou notebook</h3>
+        <p>Base do sistema. Deve rodar o software do artefato e os leitores de tela sem travamentos.</p>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-icon">⌨️</span>
+        <span class="eq-tag">Entrada</span>
+        <h3>Teclado físico completo</h3>
+        <p>Navegação por atalhos de teclado é a principal forma de interação sem depender do mouse ou da tela.</p>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-icon">🔊</span>
+        <span class="eq-tag">Saída auditiva</span>
+        <h3>Fones de ouvido ou caixas de som</h3>
+        <p>Essenciais para o retorno auditivo do leitor de tela e dos comandos de voz respondidos pelo sistema.</p>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-icon">🎙️</span>
+        <span class="eq-tag">Entrada de voz</span>
+        <h3>Microfone</h3>
+        <p>Necessário para o uso da interface de voz, permitindo que o usuário dite comandos ao sistema.</p>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-icon">💻</span>
+        <span class="eq-tag">Software assistivo</span>
+        <h3>Leitor de tela (NVDA / JAWS)</h3>
+        <p>Software que lê em voz alta todo o conteúdo da tela. NVDA é gratuito; JAWS é o padrão corporativo.</p>
+      </div>
+
+      <div class="eq-card">
+        <span class="eq-icon">📟</span>
+        <span class="eq-tag">Opcional</span>
+        <h3>Display Braille</h3>
+        <p>Dispositivo que converte o texto da tela em Braille tátil em tempo real, complementando o leitor de tela.</p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff;">Maria Luiza Magarão</strong> &nbsp;·&nbsp; RA: 22408637<br>
+      <a href="https://github.com/MaluMagaraoo" target="_blank">github.com/MaluMagaraoo</a>
+      <p class="note">Desenvolvido com auxílio do Claude (Anthropic) &nbsp;·&nbsp; IHC — Interação Humano-Computador</p>
+    </div>
+    <div style="text-align:right;">
+      <span style="color:#5a3fa0; font-size:11px;">UA02 · Interface acessível para deficientes visuais</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

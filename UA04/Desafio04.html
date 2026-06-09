@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UA04 — Sistema de Vendas em TypeScript | IHC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #1a1a2e;
+      padding: 2rem 2.5rem;
+      border-bottom: 3px solid #f59e0b;
+    }
+    header .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fbbf24; margin-bottom: 6px; }
+    header h1 { font-size: 22px; font-weight: 600; line-height: 1.3; color: #fff; }
+    header p { margin-top: 8px; font-size: 14px; color: #94a3b8; max-width: 700px; line-height: 1.6; }
+
+    main { flex: 1; padding: 2.5rem 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    .section-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #64748b; margin-bottom: 1.25rem; padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .context-block {
+      background: #1a1a2e;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #94a3b8;
+    }
+    .context-block strong { color: #fbbf24; }
+
+    /* ── Diagrama de classes ── */
+    .diagram-section {
+      background: #1a1a2e;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .diagram-section h2 { font-size: 15px; font-weight: 600; color: #fbbf24; margin-bottom: 1.5rem; }
+
+    .class-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 650px) {
+      .class-diagram { grid-template-columns: 1fr; }
+      .diagram-arrow { transform: rotate(90deg); }
+    }
+
+    .class-box {
+      background: #0f0f1a;
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .class-box-header {
+      background: #f59e0b;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .class-box-section {
+      padding: 10px 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .class-box-section:last-child { border-bottom: none; }
+    .class-box-section p {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+    .class-box-section p .type { color: #60a5fa; }
+    .class-box-section p .method { color: #34d399; }
+    .class-box-section p .attr { color: #e2e8f0; }
+    .class-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #64748b; margin-bottom: 4px;
+    }
+
+    .diagram-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #f59e0b;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .arrow-line {
+      width: 60px;
+      height: 2px;
+      background: #f59e0b;
+      position: relative;
+    }
+    .arrow-line::after {
+      content: '▶';
+      position: absolute;
+      right: -8px;
+      top: -8px;
+      font-size: 10px;
+      color: #f59e0b;
+    }
+
+    /* ── Blocos de código ── */
+    .code-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .code-block {
+      background: #1a1a2e;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .code-block-header {
+      background: #0f0f1a;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+    }
+    .code-block-header .title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .code-block-header .lang-tag {
+      font-size: 10px;
+      font-weight: 600;
+      background: #1e293b;
+      color: #60a5fa;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .code-block-body {
+      padding: 1.25rem 1.5rem;
+      overflow-x: auto;
+    }
+
+    pre {
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+
+    .kw  { color: #c084fc; } /* keywords */
+    .cl  { color: #fbbf24; } /* class names */
+    .fn  { color: #34d399; } /* methods */
+    .tp  { color: #60a5fa; } /* types */
+    .st  { color: #f87171; } /* strings */
+    .nm  { color: #fb923c; } /* numbers */
+    .cm  { color: #475569; } /* comments */
+    .pr  { color: #e2e8f0; } /* properties */
+
+    /* ── Output ── */
+    .output-section {
+      background: #1a1a2e;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .output-section h2 { font-size: 15px; font-weight: 600; color: #fbbf24; margin-bottom: 1rem; }
+
+    .terminal {
+      background: #0f0f1a;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .terminal-bar {
+      background: #1e293b;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .terminal-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .terminal-body {
+      padding: 1rem 1.25rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      line-height: 1.9;
+      color: #94a3b8;
+    }
+    .terminal-body .green { color: #34d399; }
+    .terminal-body .yellow { color: #fbbf24; }
+    .terminal-body .white { color: #e2e8f0; }
+    .terminal-body .dim { color: #475569; }
+
+    /* ── Produtos cards ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 2.5rem;
+    }
+    .product-card {
+      background: #1a1a2e;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .product-card .prod-icon { font-size: 28px; margin-bottom: 8px; }
+    .product-card h3 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .product-card p { font-size: 12px; color: #64748b; line-height: 1.6; margin-bottom: 4px; }
+    .product-card .price { font-size: 16px; font-weight: 600; color: #fbbf24; margin-top: 8px; }
+    .product-card .tag {
+      display: inline-block;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-top: 4px;
+    }
+    .product-card .tag.estoque { background: #064e3b; color: #34d399; }
+    .product-card .tag.sem-estoque { background: #450a0a; color: #f87171; }
+
+    /* ── footer ── */
+    footer {
+      background: #1a1a2e;
+      color: #64748b;
+      padding: 1.5rem 2.5rem;
+      font-size: 12px;
+      line-height: 1.8;
+      border-top: 1px solid #1e293b;
+    }
+    footer a { color: #94a3b8; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .note { font-size: 11px; color: #334155; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">IHC — Interação Humano-Computador &nbsp;·&nbsp; Unidade de Aprendizagem 4</p>
+  <h1>Desafio — Sistema de Vendas com TypeScript</h1>
+  <p>
+    Modelagem de um sistema de vendas online usando Programação Orientada a Objetos em TypeScript,
+    com classes Produto e Venda aplicando os conceitos de abstração do mundo real para o digital.
+  </p>
+</header>
+
+<main>
+
+  <div class="context-block">
+    <strong>Contexto do desafio:</strong> As vendas pela internet crescem a cada dia e a tecnologia precisa
+    prover suporte para a inserção digital das organizações. Usando TypeScript (linguagem orientada a objetos),
+    foi solicitado criar uma classe <strong>Produto</strong> com atributos que o caracterizam, uma classe
+    <strong>Venda</strong> que recebe um array de produtos e soma seus valores, e instanciar pelo menos
+    dois produtos para realizar a venda.
+  </div>
+
+  <!-- DIAGRAMA DE CLASSES -->
+  <p class="section-title">Diagrama de classes</p>
+
+  <div class="diagram-section">
+    <h2>Estrutura orientada a objetos</h2>
+    <div class="class-diagram">
+
+      <div class="class-box">
+        <div class="class-box-header">📦 Produto</div>
+        <div class="class-box-section">
+          <p class="class-label">Atributos</p>
+          <p><span class="attr">nome</span>: <span class="type">string</span></p>
+          <p><span class="attr">descricao</span>: <span class="type">string</span></p>
+          <p><span class="attr">valorComercial</span>: <span class="type">number</span></p>
+          <p><span class="attr">fabricante</span>: <span class="type">string</span></p>
+          <p><span class="attr">categoria</span>: <span class="type">string</span></p>
+          <p><span class="attr">emEstoque</span>: <span class="type">boolean</span></p>
+        </div>
+        <div class="class-box-section">
+          <p class="class-label">Métodos</p>
+          <p><span class="method">exibirInfo</span>(): <span class="type">void</span></p>
+        </div>
+      </div>
+
+      <div class="diagram-arrow">
+        <span style="font-size:10px; color:#64748b;">contém</span>
+        <div class="arrow-line"></div>
+        <span style="font-size:10px; color:#64748b;">array</span>
+      </div>
+
+      <div class="class-box">
+        <div class="class-box-header">🛒 Venda</div>
+        <div class="class-box-section">
+          <p class="class-label">Atributos</p>
+          <p><span class="attr">produtos</span>: <span class="type">Produto[]</span></p>
+        </div>
+        <div class="class-box-section">
+          <p class="class-label">Métodos</p>
+          <p><span class="method">somarValores</span>(): <span class="type">number</span></p>
+          <p><span class="method">exibirResumo</span>(): <span class="type">void</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CÓDIGO -->
+  <p class="section-title">Código TypeScript</p>
+
+  <div class="code-section">
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="title">a) Classe Produto</span>
+        <span class="lang-tag">TypeScript</span>
+      </div>
+      <div class="code-block-body"><pre>
+<span class="kw">class</span> <span class="cl">Produto</span> {
+  <span class="pr">nome</span>: <span class="tp">string</span>;
+  <span class="pr">descricao</span>: <span class="tp">string</span>;
+  <span class="pr">valorComercial</span>: <span class="tp">number</span>;
+  <span class="pr">fabricante</span>: <span class="tp">string</span>;
+  <span class="pr">categoria</span>: <span class="tp">string</span>;
+  <span class="pr">emEstoque</span>: <span class="tp">boolean</span>;
+
+  <span class="fn">constructor</span>(
+    nome: <span class="tp">string</span>, descricao: <span class="tp">string</span>,
+    valorComercial: <span class="tp">number</span>, fabricante: <span class="tp">string</span>,
+    categoria: <span class="tp">string</span>, emEstoque: <span class="tp">boolean</span>
+  ) {
+    <span class="kw">this</span>.nome = nome;
+    <span class="kw">this</span>.descricao = descricao;
+    <span class="kw">this</span>.valorComercial = valorComercial;
+    <span class="kw">this</span>.fabricante = fabricante;
+    <span class="kw">this</span>.categoria = categoria;
+    <span class="kw">this</span>.emEstoque = emEstoque;
+  }
+
+  <span class="fn">exibirInfo</span>(): <span class="tp">void</span> {
+    console.log(<span class="st">`Produto: <span class="kw">${</span><span class="kw">this</span>.nome<span class="kw">}</span> | Valor: R$ <span class="kw">${</span><span class="kw">this</span>.valorComercial.toFixed(2)<span class="kw">}</span>`</span>);
+  }
+}</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="title">b) Classe Venda</span>
+        <span class="lang-tag">TypeScript</span>
+      </div>
+      <div class="code-block-body"><pre>
+<span class="kw">class</span> <span class="cl">Venda</span> {
+  <span class="pr">produtos</span>: <span class="cl">Produto</span>[];
+
+  <span class="fn">constructor</span>(produtos: <span class="cl">Produto</span>[]) {
+    <span class="kw">this</span>.produtos = produtos;
+  }
+
+  <span class="fn">somarValores</span>(): <span class="tp">number</span> {
+    <span class="kw">return this</span>.produtos.<span class="fn">reduce</span>(
+      (total, produto) => total + produto.valorComercial, <span class="nm">0</span>
+    );
+  }
+
+  <span class="fn">exibirResumo</span>(): <span class="tp">void</span> {
+    <span class="kw">this</span>.produtos.<span class="fn">forEach</span>((p) => {
+      console.log(<span class="st">`- <span class="kw">${</span>p.nome<span class="kw">}</span>: R$ <span class="kw">${</span>p.valorComercial.toFixed(<span class="nm">2</span>)<span class="kw">}</span>`</span>);
+    });
+    console.log(<span class="st">`Total: R$ <span class="kw">${</span><span class="kw">this</span>.<span class="fn">somarValores</span>().toFixed(<span class="nm">2</span>)<span class="kw">}</span>`</span>);
+  }
+}</pre></div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="title">c) Instanciando produtos e realizando a venda</span>
+        <span class="lang-tag">TypeScript</span>
+      </div>
+      <div class="code-block-body"><pre>
+<span class="kw">const</span> cadeira = <span class="kw">new</span> <span class="cl">Produto</span>(
+  <span class="st">"Cadeira Ergonômica Pro"</span>,
+  <span class="st">"Cadeira de escritório com suporte lombar ajustável"</span>,
+  <span class="nm">899.90</span>, <span class="st">"FlexWork"</span>, <span class="st">"Mobiliário"</span>, <span class="kw">true</span>
+);
+
+<span class="kw">const</span> monitor = <span class="kw">new</span> <span class="cl">Produto</span>(
+  <span class="st">"Monitor UltraWide 29\""</span>,
+  <span class="st">"Monitor curvo 2560x1080, 75Hz"</span>,
+  <span class="nm">1599.00</span>, <span class="st">"ViewMax"</span>, <span class="st">"Eletrônicos"</span>, <span class="kw">true</span>
+);
+
+<span class="kw">const</span> teclado = <span class="kw">new</span> <span class="cl">Produto</span>(
+  <span class="st">"Teclado Mecânico RGB"</span>,
+  <span class="st">"Switch blue, retroiluminação RGB completa"</span>,
+  <span class="nm">349.50</span>, <span class="st">"TechKeys"</span>, <span class="st">"Periféricos"</span>, <span class="kw">false</span>
+);
+
+<span class="kw">const</span> minhaVenda = <span class="kw">new</span> <span class="cl">Venda</span>([cadeira, monitor, teclado]);
+minhaVenda.<span class="fn">exibirResumo</span>();</pre></div>
+    </div>
+
+  </div>
+
+  <!-- PRODUTOS INSTANCIADOS -->
+  <p class="section-title">Produtos instanciados</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="prod-icon">🪑</div>
+      <h3>Cadeira Ergonômica Pro</h3>
+      <p>Fabricante: FlexWork</p>
+      <p>Categoria: Mobiliário</p>
+      <p>Suporte lombar ajustável e apoio de braço</p>
+      <p class="price">R$ 899,90</p>
+      <span class="tag estoque">Em estoque</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">🖥️</div>
+      <h3>Monitor UltraWide 29"</h3>
+      <p>Fabricante: ViewMax</p>
+      <p>Categoria: Eletrônicos</p>
+      <p>Resolução 2560x1080, 75Hz, painel curvo</p>
+      <p class="price">R$ 1.599,00</p>
+      <span class="tag estoque">Em estoque</span>
+    </div>
+    <div class="product-card">
+      <div class="prod-icon">⌨️</div>
+      <h3>Teclado Mecânico RGB</h3>
+      <p>Fabricante: TechKeys</p>
+      <p>Categoria: Periféricos</p>
+      <p>Switch blue, retroiluminação RGB completa</p>
+      <p class="price">R$ 349,50</p>
+      <span class="tag sem-estoque">Sem estoque</span>
+    </div>
+  </div>
+
+  <!-- SAÍDA DO CONSOLE -->
+  <p class="section-title">Saída esperada no console</p>
+
+  <div class="output-section">
+    <h2>Resultado ao executar o código</h2>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot" style="background:#ef4444;"></div>
+        <div class="terminal-dot" style="background:#f59e0b;"></div>
+        <div class="terminal-dot" style="background:#22c55e;"></div>
+        <span style="font-size:11px; color:#64748b; margin-left:8px;">npx ts-node UA04-desafio-typescript.ts</span>
+      </div>
+      <div class="terminal-body">
+        <p class="dim">===== RESUMO DA VENDA =====</p>
+        <p><span class="green">-</span> <span class="white">Cadeira Ergonômica Pro:</span> <span class="yellow">R$ 899.90</span></p>
+        <p><span class="green">-</span> <span class="white">Monitor UltraWide 29":</span> <span class="yellow">R$ 1599.00</span></p>
+        <p><span class="green">-</span> <span class="white">Teclado Mecânico RGB:</span> <span class="yellow">R$ 349.50</span></p>
+        <p class="dim">---------------------------</p>
+        <p><span class="white">Total:</span> <span class="yellow" style="font-size:14px; font-weight:600;">R$ 2848.40</span></p>
+        <p class="dim">===========================</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#e2e8f0;">Maria Luiza Magarão</strong> &nbsp;·&nbsp; RA: 22408637<br>
+      <a href="https://github.com/MaluMagaraoo" target="_blank">github.com/MaluMagaraoo</a>
+      <p class="note">Desenvolvido com auxílio do Claude (Anthropic) &nbsp;·&nbsp; IHC — Interação Humano-Computador</p>
+    </div>
+    <div style="text-align:right;">
+      <span style="color:#334155; font-size:11px;">UA04 · Sistema de vendas com TypeScript</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UA03 — Processo de Design para Usuário com Deficiência Visual | IHC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #0f3d2e;
+      color: #fff;
+      padding: 2rem 2.5rem;
+      border-bottom: 3px solid #22c55e;
+    }
+    header .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #86efac; margin-bottom: 6px; }
+    header h1 { font-size: 22px; font-weight: 600; line-height: 1.3; }
+    header p { margin-top: 8px; font-size: 14px; color: #bbf7d0; max-width: 700px; line-height: 1.6; }
+
+    main { flex: 1; padding: 2.5rem 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    .section-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #888; margin-bottom: 1.25rem; padding-bottom: 8px; border-bottom: 1px solid #ddd;
+    }
+
+    /* ── Persona card ── */
+    .persona-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e0ddd8;
+      padding: 0;
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+    @media (max-width: 600px) { .persona-card { grid-template-columns: 1fr; } }
+
+    .persona-left {
+      background: #0f3d2e;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .persona-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: #166534;
+      border: 3px solid #22c55e;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+    }
+    .persona-name { color: #fff; font-size: 16px; font-weight: 600; text-align: center; }
+    .persona-role { color: #86efac; font-size: 12px; text-align: center; line-height: 1.5; }
+
+    .persona-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+    .persona-tag {
+      background: #166534; color: #86efac;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 20px;
+    }
+
+    .persona-right { padding: 1.75rem; }
+    .persona-right h3 { font-size: 13px; font-weight: 600; color: #0f3d2e; margin-bottom: 8px; }
+    .persona-right p { font-size: 13px; line-height: 1.75; color: #444; margin-bottom: 1rem; }
+
+    .device-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .device-chip {
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 8px; padding: 6px 12px;
+      font-size: 12px; color: #166534; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ── Processo de design (linha do tempo) ── */
+    .process-section {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e0ddd8;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .process-section h2 { font-size: 15px; font-weight: 600; color: #0f3d2e; margin-bottom: 1.5rem; }
+
+    .steps { display: flex; flex-direction: column; gap: 0; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0 16px;
+      position: relative;
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #0f3d2e; color: #fff;
+      font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; z-index: 1;
+    }
+
+    .step-line {
+      width: 2px; background: #d1fae5;
+      flex: 1; min-height: 20px;
+      margin: 2px 0;
+    }
+
+    .step:last-child .step-line { display: none; }
+
+    .step-content { padding-bottom: 24px; }
+    .step-content h3 { font-size: 14px; font-weight: 600; color: #0f3d2e; margin-bottom: 4px; margin-top: 6px; }
+    .step-content p { font-size: 13px; line-height: 1.7; color: #555; }
+
+    .step-badge {
+      display: inline-block;
+      background: #f0fdf4; color: #166534;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 20px; margin-bottom: 4px;
+    }
+
+    .step-inner-card {
+      background: #f8fffe;
+      border: 1px solid #d1fae5;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #166534;
+      line-height: 1.6;
+    }
+
+    /* ── Mockup do app ── */
+    .mockup-section {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e0ddd8;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .mockup-section h2 { font-size: 15px; font-weight: 600; color: #0f3d2e; margin-bottom: 4px; }
+    .mockup-section .sub { font-size: 13px; color: #666; margin-bottom: 1.5rem; }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      justify-items: center;
+    }
+
+    .phone-frame {
+      background: #111;
+      border-radius: 28px;
+      padding: 12px 8px;
+      width: 160px;
+      border: 3px solid #333;
+      position: relative;
+    }
+    .phone-notch {
+      width: 50px; height: 8px;
+      background: #222; border-radius: 4px;
+      margin: 0 auto 10px;
+    }
+    .phone-screen {
+      background: #0f3d2e;
+      border-radius: 18px;
+      padding: 14px 12px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .phone-label {
+      font-size: 9px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #86efac; text-align: center;
+    }
+    .phone-title { font-size: 12px; font-weight: 600; color: #fff; text-align: center; line-height: 1.4; }
+    .phone-status {
+      background: #166534; border-radius: 8px; padding: 7px 10px;
+      font-size: 10px; color: #bbf7d0; text-align: center; line-height: 1.5;
+    }
+    .phone-btn {
+      background: #22c55e; border-radius: 8px; padding: 8px;
+      font-size: 11px; font-weight: 600; color: #0f3d2e; text-align: center;
+    }
+    .phone-btn.secondary {
+      background: #166534; color: #86efac;
+    }
+    .phone-wave {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 3px; height: 28px;
+    }
+    .phone-wave span {
+      display: block; width: 4px; border-radius: 2px; background: #22c55e;
+    }
+    .phone-wave span:nth-child(1) { height: 8px; opacity: 0.4; }
+    .phone-wave span:nth-child(2) { height: 16px; opacity: 0.6; }
+    .phone-wave span:nth-child(3) { height: 28px; opacity: 1; }
+    .phone-wave span:nth-child(4) { height: 20px; opacity: 0.75; }
+    .phone-wave span:nth-child(5) { height: 12px; opacity: 0.5; }
+
+    .screen-caption {
+      font-size: 11px; color: #666; text-align: center;
+      margin-top: 8px; line-height: 1.5;
+    }
+
+    /* ── footer ── */
+    footer {
+      background: #0f3d2e; color: #86efac;
+      padding: 1.5rem 2.5rem; font-size: 12px; line-height: 1.8;
+    }
+    footer a { color: #bbf7d0; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .note { font-size: 11px; color: #4ade80; opacity: 0.6; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">IHC — Interação Humano-Computador &nbsp;·&nbsp; Unidade de Aprendizagem 3</p>
+  <h1>Desafio — Processo de design centrado no usuário</h1>
+  <p>
+    Passo a passo do processo de design da solução computacional para auxiliar Ricardo,
+    usuário com deficiência visual progressiva, a se locomover em ambientes desconhecidos.
+  </p>
+</header>
+
+<main>
+
+  <!-- PERSONA -->
+  <p class="section-title">Persona — quem é o usuário</p>
+
+  <div class="persona-card">
+    <div class="persona-left">
+      <div class="persona-avatar">👤</div>
+      <p class="persona-name">Ricardo</p>
+      <p class="persona-role">Usuário com deficiência visual progressiva adquirida na infância</p>
+      <div class="persona-tags">
+        <span class="persona-tag">Tecnófilo</span>
+        <span class="persona-tag">Adulto</span>
+        <span class="persona-tag">Ativo</span>
+      </div>
+    </div>
+    <div class="persona-right">
+      <h3>Contexto</h3>
+      <p>
+        Ricardo está perdendo a visão gradativamente devido a uma doença adquirida na infância.
+        Apesar da limitação, é apaixonado por tecnologia e utiliza ativamente dispositivos como
+        smartwatch, smartphone e sensores residenciais.
+      </p>
+      <h3>Problema principal</h3>
+      <p>
+        Com a perda progressiva da visão, Ricardo enfrenta dificuldade crescente para se locomover
+        em ambientes desconhecidos com segurança e autonomia.
+      </p>
+      <h3>Dispositivos que utiliza</h3>
+      <div class="device-row">
+        <span class="device-chip">⌚ Smartwatch</span>
+        <span class="device-chip">📱 Smartphone</span>
+        <span class="device-chip">📡 Sensores residenciais</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESSO DE DESIGN -->
+  <p class="section-title">Processo de design — passo a passo</p>
+
+  <div class="process-section">
+    <h2>Etapas do processo de design centrado no usuário</h2>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-badge">Pesquisa</span>
+          <h3>Levantamento de requisitos e entrevista com o usuário</h3>
+          <p>
+            Conversar com Ricardo para entender seu cotidiano, as rotas que costuma percorrer,
+            os dispositivos que já usa e suas maiores dificuldades. Técnicas: entrevista semiestruturada
+            e observação contextual no ambiente do usuário.
+          </p>
+          <div class="step-inner-card">
+            Perguntas-chave: Em que situações você se sente mais inseguro? Qual dispositivo carrega sempre consigo?
+            Prefere feedback por voz, vibração ou ambos?
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-badge">Análise</span>
+          <h3>Definição da persona e do cenário de uso</h3>
+          <p>
+            Com base na pesquisa, formalizar a persona do Ricardo e criar um cenário que descreva
+            a tarefa principal: "Ricardo sai de casa para uma consulta médica em um prédio que nunca visitou."
+            O cenário guia toda a equipe de design.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-badge">Ideação</span>
+          <h3>Definição da solução e escolha dos canais de interação</h3>
+          <p>
+            Com o cenário mapeado, a equipe decide que a solução será um aplicativo para smartphone
+            com feedback por voz e vibração háptica, integrado ao smartwatch de Ricardo.
+            O app usará GPS e, quando disponível, sinais de sensores para navegação indoor.
+          </p>
+          <div class="step-inner-card">
+            Canal primário: voz (texto para fala) &nbsp;·&nbsp;
+            Canal secundário: vibração háptica no smartwatch &nbsp;·&nbsp;
+            Entrada: comandos de voz e toque simples
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-badge">Prototipação</span>
+          <h3>Protótipo de baixa fidelidade (wireframe)</h3>
+          <p>
+            Criar esboços das telas principais do app: tela inicial, modo de navegação ativo,
+            alerta de obstáculo e chegada ao destino. Nesta fase, o foco é o fluxo e a lógica
+            da interação, não a aparência visual.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-badge">Teste</span>
+          <h3>Avaliação com o usuário (teste de usabilidade)</h3>
+          <p>
+            Apresentar o protótipo ao Ricardo e observar sua interação. Verificar se os comandos de voz
+            são claros, se o feedback háptico é compreensível e se ele consegue completar a tarefa do cenário
+            sem ajuda. Coletar feedback e registrar pontos de dificuldade.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-badge">Refinamento</span>
+          <h3>Iteração e entrega do protótipo de alta fidelidade</h3>
+          <p>
+            Incorporar o feedback do teste, ajustar os fluxos problemáticos e construir o protótipo
+            de alta fidelidade com a interface final. Repetir o teste com o usuário até que a solução
+            atenda com qualidade ao cenário definido.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MOCKUP DA SOLUÇÃO -->
+  <p class="section-title">Mockup — solução proposta</p>
+
+  <div class="mockup-section">
+    <h2>App de navegação assistiva para Ricardo</h2>
+    <p class="sub">Três telas principais do fluxo de uso — interação 100% por voz e vibração háptica</p>
+
+    <div class="mockup-grid">
+
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <p class="phone-label">Navegar+</p>
+            <p class="phone-title">Olá, Ricardo.<br>Para onde vamos?</p>
+            <div class="phone-wave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="phone-status">Aguardando comando de voz...</p>
+            <div class="phone-btn">🎙 Falar destino</div>
+            <div class="phone-btn secondary">📋 Destinos salvos</div>
+          </div>
+        </div>
+        <p class="screen-caption">1. Tela inicial<br>Comando de voz para definir destino</p>
+      </div>
+
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <p class="phone-label">Navegando</p>
+            <p class="phone-title">Consultório Dr. Alves</p>
+            <div class="phone-status">
+              🔊 "Vire à direita em 20 metros"<br><br>
+              ⌚ Vibração: 2 pulsos = direita
+            </div>
+            <div style="background:#14532d; border-radius:8px; padding:8px; font-size:10px; color:#86efac; text-align:center; line-height:1.5;">
+              Distância restante<br>
+              <span style="font-size:18px; font-weight:600; color:#fff;">340m</span>
+            </div>
+            <div class="phone-btn secondary">⏸ Pausar rota</div>
+          </div>
+        </div>
+        <p class="screen-caption">2. Navegação ativa<br>Voz + vibração háptica no smartwatch</p>
+      </div>
+
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <p class="phone-label">Alerta</p>
+            <p class="phone-title">Obstáculo detectado</p>
+            <div style="background:#7f1d1d; border-radius:8px; padding:8px; font-size:10px; color:#fca5a5; text-align:center; line-height:1.6;">
+              ⚠️ Degrau à frente<br>Desvio sugerido: esquerda
+            </div>
+            <div class="phone-status">
+              🔊 "Atenção: degrau à frente. Vire à esquerda para desviar."<br><br>
+              ⌚ Vibração contínua = perigo
+            </div>
+            <div class="phone-btn">↩ Recalcular rota</div>
+          </div>
+        </div>
+        <p class="screen-caption">3. Alerta de obstáculo<br>Voz urgente + vibração de perigo</p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff;">Maria Luiza Magarão</strong> &nbsp;·&nbsp; RA: 22408637<br>
+      <a href="https://github.com/MaluMagaraoo" target="_blank">github.com/MaluMagaraoo</a>
+      <p class="note">Desenvolvido com auxílio do Claude (Anthropic) &nbsp;·&nbsp; IHC — Interação Humano-Computador</p>
+    </div>
+    <div style="text-align:right;">
+      <span style="color:#166534; font-size:11px;">UA03 · Processo de design centrado no usuário</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

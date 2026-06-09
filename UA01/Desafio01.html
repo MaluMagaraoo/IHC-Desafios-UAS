@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UA01 — Desafio Navegabilidade | IHC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #1a3a5c;
+      color: #fff;
+      padding: 2rem 2.5rem;
+      border-bottom: 3px solid #e05c3a;
+    }
+
+    header .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #90b8d8;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #b8d0e8;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    main {
+      flex: 1;
+      padding: 2.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 1.5rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .context-block {
+      background: #fff;
+      border-left: 4px solid #1a3a5c;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #333;
+    }
+
+    .context-block strong {
+      color: #1a3a5c;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 680px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0ddd8;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-header.before {
+      background: #fdf0ed;
+      color: #a03020;
+      border-bottom: 1px solid #f5c5bb;
+    }
+
+    .panel-header.after {
+      background: #edf7f0;
+      color: #1f6b3a;
+      border-bottom: 1px solid #b5dfbf;
+    }
+
+    .panel-header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .panel-header.before .dot { background: #e05c3a; }
+    .panel-header.after .dot  { background: #2e9e56; }
+
+    .mockup-area {
+      padding: 24px 20px;
+      background: #f8f7f5;
+      border-bottom: 1px solid #e0ddd8;
+    }
+
+    .window {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .window-bar {
+      background: #d8d8d8;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #444;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #bbb;
+    }
+
+    .window-bar.dark {
+      background: #1a3a5c;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .window-bar.dark span { font-size: 11px; letter-spacing: 0.04em; }
+
+    .window-body {
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .alert-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fdf0ed;
+      border: 1.5px solid #f5c5bb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .window-msg {
+      font-size: 13px;
+      text-align: center;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .window-msg.mono {
+      font-family: 'Courier New', monospace;
+      color: #333;
+    }
+
+    .window-sub {
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: default;
+      border: 1px solid #ccc;
+      background: #f0f0f0;
+      color: #444;
+    }
+
+    .btn.cancel {
+      background: #fff;
+      border-color: #ccc;
+      color: #555;
+    }
+
+    .btn.danger {
+      background: #fdf0ed;
+      border-color: #e88070;
+      color: #a03020;
+      font-weight: 600;
+    }
+
+    .issues-list {
+      padding: 14px 16px;
+    }
+
+    .issue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 5px 0;
+      color: #444;
+    }
+
+    .issue-item .icon {
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .icon-bad  { color: #c0392b; }
+    .icon-good { color: #27ae60; }
+
+    .improvements {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0ddd8;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .improvements h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a3a5c;
+      margin-bottom: 1rem;
+    }
+
+    .imp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .imp-card {
+      background: #f5f4f0;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .imp-card .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .imp-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    footer {
+      background: #1a3a5c;
+      color: #90b8d8;
+      padding: 1.5rem 2.5rem;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: #b8d0e8;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .note {
+      font-size: 11px;
+      color: #5a8ab0;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">IHC — Interação Humano-Computador &nbsp;·&nbsp; Unidade de Aprendizagem 1</p>
+  <h1>Desafio — Navegabilidade em interfaces</h1>
+  <p>
+    Análise e proposta de melhoria da interface do Sistema de Folha de Pagamento,
+    identificando problemas de navegabilidade e aplicando boas práticas de IHC.
+  </p>
+</header>
+
+<main>
+
+  <div class="context-block">
+    <strong>Contexto do desafio:</strong> A interface do Sistema de Folha de Pagamento apresenta um modal de confirmação de exclusão com problemas graves de navegabilidade.
+    Os clientes relatam dificuldade em entender o que precisa ser realizado, baixa conversão e erros de interpretação.
+    O objetivo é propor melhorias que tornem a interface mais clara, segura e fácil de usar.
+  </div>
+
+  <p class="section-title">Comparativo — antes e depois</p>
+
+  <div class="compare-grid">
+
+    <div class="panel">
+      <div class="panel-header before">
+        <span class="dot"></span>
+        Interface original — problemas identificados
+      </div>
+      <div class="mockup-area">
+        <div class="window">
+          <div class="window-bar">SISTEMA DE FOLHA DE PAGAMENTO</div>
+          <div class="window-body">
+            <p class="window-msg mono">Tem certeza de que deseja apagar<br>a entrada deste usuário?</p>
+            <div class="btn-row">
+              <span class="btn">Avançar</span>
+              <span class="btn">Retornar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="issues-list">
+        <div class="issue-item">
+          <span class="icon icon-bad">✕</span>
+          <span>"Avançar" não comunica que a ação vai apagar um dado</span>
+        </div>
+        <div class="issue-item">
+          <span class="icon icon-bad">✕</span>
+          <span>"Retornar" é vago — o usuário não sabe se cancela ou volta a outra tela</span>
+        </div>
+        <div class="issue-item">
+          <span class="icon icon-bad">✕</span>
+          <span>Tipografia monoespaçada (estilo terminal) inadequada para interface de usuário</span>
+        </div>
+        <div class="issue-item">
+          <span class="icon icon-bad">✕</span>
+          <span>Nenhum sinal visual de perigo para uma ação destrutiva e irreversível</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header after">
+        <span class="dot"></span>
+        Interface melhorada — boas práticas aplicadas
+      </div>
+      <div class="mockup-area">
+        <div class="window">
+          <div class="window-bar dark">
+            <svg width="14" height="14" fill="none" stroke="#90b8d8" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg>
+            <span>Sistema de folha de pagamento</span>
+          </div>
+          <div class="window-body">
+            <div class="alert-icon">⚠️</div>
+            <p class="window-msg">Tem certeza que deseja <strong>excluir</strong> este usuário?</p>
+            <p class="window-sub">Esta ação não poderá ser desfeita.</p>
+            <div class="btn-row">
+              <span class="btn cancel">Cancelar</span>
+              <span class="btn danger">Confirmar exclusão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="issues-list">
+        <div class="issue-item">
+          <span class="icon icon-good">✓</span>
+          <span>"Confirmar exclusão" deixa explícito o que acontecerá ao clicar</span>
+        </div>
+        <div class="issue-item">
+          <span class="icon icon-good">✓</span>
+          <span>"Cancelar" é o rótulo esperado pelo usuário para interromper a ação</span>
+        </div>
+        <div class="issue-item">
+          <span class="icon icon-good">✓</span>
+          <span>Tipografia sans-serif legível, adequada para interfaces corporativas</span>
+        </div>
+        <div class="issue-item">
+          <span class="icon icon-good">✓</span>
+          <span>Ícone de alerta e destaque visual em vermelho indicam ação de risco</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="improvements">
+    <h2>Melhorias aplicadas e justificativa</h2>
+    <div class="imp-grid">
+      <div class="imp-card">
+        <p class="label">Rótulos dos botões</p>
+        <p>Substituição de termos genéricos ("Avançar", "Retornar") por rótulos que descrevem exatamente a ação realizada, reduzindo ambiguidade e erros do usuário.</p>
+      </div>
+      <div class="imp-card">
+        <p class="label">Hierarquia visual de perigo</p>
+        <p>Botão de confirmação destacado em vermelho e ícone de alerta ⚠️ reforçam que a ação é destrutiva e irreversível, alinhado às heurísticas de Nielsen.</p>
+      </div>
+      <div class="imp-card">
+        <p class="label">Tipografia</p>
+        <p>Troca da fonte monoespaçada por sans-serif (Inter), melhorando legibilidade e adequação ao contexto de uma interface corporativa de uso diário.</p>
+      </div>
+      <div class="imp-card">
+        <p class="label">Mensagem de apoio</p>
+        <p>Adição de texto auxiliar "Esta ação não poderá ser desfeita" para reforçar a gravidade da decisão, dando ao usuário informação suficiente para agir com consciência.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff;">Maria Luiza Magarão</strong> &nbsp;·&nbsp; RA: 22408637<br>
+      <a href="https://github.com/MaluMagaraoo" target="_blank">github.com/MaluMagaraoo</a>
+      <p class="note">Desenvolvido com auxílio do Claude (Anthropic) &nbsp;·&nbsp; IHC — Interação Humano-Computador</p>
+    </div>
+    <div style="text-align:right;">
+      <span style="color:#5a8ab0; font-size:11px;">UA01 · Desafio Navegabilidade</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
