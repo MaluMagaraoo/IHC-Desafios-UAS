@@ -116,9 +116,11 @@ implementação técnica, mostrando como a modelagem orientada a objetos reflete
 ---
 
 ## Declaração de Autoria
-
-Declaro que este trabalho foi desenvolvido por mim,
-respeitando as normas acadêmicas e de integridade estabelecidas pela instituição.
+ 
+Declaro que este trabalho foi desenvolvido por mim, com auxílio da ferramenta de Inteligência Artificial
+Claude (Anthropic), utilizada como suporte para estruturação, desenvolvimento visual e revisão dos conteúdos.
+Todas as respostas, análises e decisões de design presentes neste repositório foram compreendidas,
+revisadas e validadas por mim, respeitando as normas acadêmicas e de integridade estabelecidas pela instituição.
 
 **Nome do Estudante:** Maria Luiza Magarão
 
